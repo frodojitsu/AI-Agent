@@ -1,15 +1,21 @@
 import os
+import sys
+
 from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
 
+# Check if command line argument is provided
+if len(sys.argv) < 2:
+    print("Error: Please provide a prompt as a command line argument.", file=sys.stderr)
+    sys.exit(1)
+
 client = genai.Client(api_key=api_key)
 
 response = client.models.generate_content(
-    model= "gemini-2.0-flash-001",
-    contents= "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+    model="gemini-2.0-flash-001", contents=sys.argv[1]
 )
 
 # Print the .text proerty of the response
