@@ -1,32 +1,48 @@
+import argparse
 import os
-import sys
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
-api_key = os.environ.get("GEMINI_API_KEY")
 
-# Check if command line argument is provided
-if len(sys.argv) < 2:
-    print("Error: Please provide a prompt as a command line argument.", file=sys.stderr)
-    sys.exit(1)
+def main():
+    # Set up argument parser
+    parser = argparse.ArgumentParser(description="AI agent using Google Gemini API")
+    parser.add_argument("prompt", help="The prompt to send to the AI model")
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Show detailed information including token usage",
+    )
 
-client = genai.Client(api_key=api_key)
+    # Parse arguments
+    args = parser.parse_args()
 
-messages = [
-    types.Content(role="user", parts=[types.Part(text=sys.argv[1])]),
-]
+    load_dotenv()
+    api_key = os.environ.get("GEMINI_API_KEY")
 
-response = client.models.generate_content(
-    model="gemini-2.0-flash-001",
-    contents=messages,
-)
+    client = genai.Client(api_key=api_key)
 
-# Print the .text proerty of the response
-print(response.text)
+    messages = [
+        types.Content(role="user", parts=[types.Part(text=args.prompt)]),
+    ]
 
-# Print number of tokens used in the prompt and repsonse using the .usage_metadata property
-print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+    response = client.models.generate_content(
+        model="gemini-2.0-flash-001",
+        contents=messages,
+    )
+
+    # Print the .text property of the response
+    print(response.text)
+
+    # Print number of tokens used in the prompt and response as well as the user prompt if the --verbose flag is set
+    if args.verbose:
+        print(f"User prompt: {args.prompt}")
+        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
+        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+
+
+if __name__ == "__main__":
+    main()
