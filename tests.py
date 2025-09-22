@@ -1,4 +1,4 @@
-from functions.get_file_content import get_file_content
+from functions.write_file import write_file
 
 # Note: For this test to run correctly, you must have a 'calculator' directory
 # with the structure described in the lesson.
@@ -8,16 +8,13 @@ def main():
     """
     Runs a series of tests on the get_files_info function.
     """
-    print(get_file_content("calculator", "main.py"))
+    print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
     print("-" * 20)
 
-    print(get_file_content("calculator", "pkg/calculator.py"))
+    print(write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"))
     print("-" * 20)
 
-    print(get_file_content("calculator", "/bin/cat"))
-    print("-" * 20)
-
-    print(get_file_content("calculator", "pkg/does_not_exist.py"))
+    print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
     print("-" * 20)
 
 
