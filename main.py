@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+import config
+
 
 def main():
     # Set up argument parser
@@ -32,6 +34,7 @@ def main():
     response = client.models.generate_content(
         model="gemini-2.0-flash-001",
         contents=messages,
+        config=types.GenerateContentConfig(system_instruction=config.SYSTEM_PROMPT),
     )
 
     # Print the .text property of the response
